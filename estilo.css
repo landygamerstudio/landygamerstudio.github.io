@@ -107,3 +107,10 @@ code { font-family: Consolas, "Cascadia Mono", monospace; font-size: .9em; backg
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 td code { white-space: nowrap; }
 td:first-child { width: 220px; }
+
+/* Documentos bilingües (privacy.html, terms.html) */
+.idiomas { display: flex; gap: 10px; align-items: center; color: var(--texto3); font-size: 15px; margin-bottom: 8px; }
+.idiomas a { text-decoration: none; padding: 4px 12px; border: 1px solid var(--borde); border-radius: 999px; }
+.idiomas a:hover { border-color: var(--dorado); }
+.separador { border: 0; border-top: 1px solid var(--borde); margin: 64px 0 40px; }
+article[id] { scroll-margin-top: 90px; }

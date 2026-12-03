@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy / Política de privacidad — Landy Gamer Studio</title>
+  <meta name="description" content="How the Landy Gamer Studio desktop app processes videos locally, connects to YouTube, TikTok, Facebook, Instagram and Twitch with OAuth, stores credentials and protects data.">
+  <link rel="canonical" href="https://landygamerstudio.github.io/privacy.html">
+  <link rel="alternate" hreflang="es" href="https://landygamerstudio.github.io/privacy.html#es">
+  <link rel="icon" href="favicon-32.png" sizes="32x32">
+  <meta name="theme-color" content="#0b0b0d">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="saltar" href="#contenido">Skip to content / Saltar al contenido</a>
+<header class="cabecera">
+  <div class="contenedor">
+    <a class="marca" href="https://landygamerstudio.github.io/"><img src="logo-192.png" alt="" width="38" height="38"> Landy Gamer <b>Studio</b></a>
+    <nav class="nav" aria-label="Main"><ul>
+      <li><a href="https://landygamerstudio.github.io/">Home</a></li><li><a href="https://landygamerstudio.github.io/#contacto">Contact</a></li>
+      <li><a href="privacy.html" aria-current="page">Privacy</a></li><li><a href="terms.html">Terms</a></li>
+    </ul></nav>
+    <details class="menu"><summary aria-label="Open menu">Menu ☰</summary><ul>
+      <li><a href="https://landygamerstudio.github.io/">Home / Inicio</a></li><li><a href="privacy.html">Privacy Policy</a></li><li><a href="terms.html">Terms of Service</a></li>
+    </ul></details>
+  </div>
+</header>
+
+<main id="contenido" class="doc">
+  <div class="contenedor">
+    <p class="idiomas" lang="en"><a href="#en" aria-current="true">English</a> · <a href="#es" lang="es">Español</a></p>
+
+    <!-- ================= ENGLISH ================= -->
+    <article id="en" lang="en">
+    <h1>Privacy Policy</h1>
+    <p class="fecha">Version of 2026-12-02 · Applies to the Landy Gamer Studio desktop application and to this website.</p>
+
+    <p>Landy Gamer Studio ("the app") is a Windows desktop application developed and used by the content creator Landy Gamer ("we") to analyze, edit and manage his own Dota 2 gameplay videos. It runs on the user's own computer. <strong>We do not operate servers that receive your data</strong>: the app talks directly from your computer to the services you authorize. The app is for personal use; it is not sold or distributed to other people.</p>
+
+    <nav class="indice" aria-label="Contents"><ol>
+      <li><a href="#en-local">Local video processing</a></li><li><a href="#en-ai">Artificial intelligence</a></li><li><a href="#en-oauth">Account connections (OAuth)</a></li>
+      <li><a href="#en-data">Data we access on each platform</a></li><li><a href="#en-use">How the data is used</a></li><li><a href="#en-credentials">Credential storage and security</a></li>
+      <li><a href="#en-publishing">Publishing permissions</a></li><li><a href="#en-sharing">Sharing</a></li><li><a href="#en-retention">Retention, revocation and deletion</a></li>
+      <li><a href="#en-website">This website</a></li><li><a href="#en-children">Children</a></li><li><a href="#en-changes">Changes and contact</a></li>
+    </ol></nav>
+
+    <h2 id="en-local">1. Local video processing</h2>
+    <ul>
+      <li>Gameplay recordings are analyzed <strong>on the user's computer</strong> (graphics card): speech recognition, on-screen text recognition (OCR) and audio analysis to find highlights.</li>
+      <li>Editing and rendering (cuts, music, captions, thumbnails) are also done locally.</li>
+      <li>Original recordings are treated as read-only: the app never modifies, moves or deletes them, and never uploads them. Only a finished, edited video is sent to a platform, and only when you authorize that publication.</li>
+    </ul>
+
+    <h2 id="en-ai">2. Artificial intelligence</h2>
+    <ul>
+      <li><strong>Local models</strong> (run through Ollama on your computer) write title and caption suggestions, choose editing styles and review frames of the edited videos. These images and texts do not leave your computer.</li>
+      <li><strong>Claude (Anthropic), optional</strong>: if local models fail to produce valid text, the app may send a short <em>text</em> description of the gameplay moment (hero, event, minute) to Claude to propose titles. It may also send source code of the app itself to fix programming errors. Before each request it removes e-mail addresses, tokens and personal file paths. <strong>Videos, recordings, images, credentials and account statistics from YouTube, TikTok, Facebook or Instagram are never sent to Claude.</strong></li>
+      <li>AI output is a suggestion or an estimate. It is not a guarantee of results, and you review it before anything is published.</li>
+      <li>Data from your accounts is used only to personalize this app for you. It is not used to train general-purpose AI models.</li>
+    </ul>
+
+    <h2 id="en-oauth">3. Account connections (OAuth)</h2>
+    <ul>
+      <li>Accounts are connected only through each platform's <strong>official sign-in page</strong> (OAuth 2.0), opened in your browser. <strong>The app never sees or stores your passwords.</strong></li>
+      <li>The sign-in result returns to a temporary listener on your own computer (127.0.0.1 / localhost), protected with a random <code>state</code> value. Google and TikTok sign-ins also use PKCE.</li>
+      <li>The app requests only the permissions it uses, and shows which ones were actually granted. You may refuse optional permissions; the related features are then unavailable.</li>
+    </ul>
+
+    <h2 id="en-data">4. Data we access on each platform</h2>
+    <div class="tabla-env"><table>
+      <thead><tr><th>Platform</th><th>Permissions</th><th>Data accessed</th></tr></thead>
+      <tbody>
+        <tr><td>YouTube (Google)</td><td><code>youtube.readonly</code>, <code>yt-analytics.readonly</code>, <code>yt-analytics-monetary.readonly</code>, <code>youtube.upload</code></td><td>Your channel's details and public counters, analytics of your videos (views, watch time, retention, likes, comments, shares, subscribers gained), estimated revenue if your channel is monetized, and uploading the videos you authorize. Details: <a href="privacidad.html">Google/YouTube data policy (Spanish)</a>.</td></tr>
+        <tr><td>TikTok</td><td><code>user.info.basic</code>, <code>user.info.profile</code>, <code>user.info.stats</code>, <code>video.list</code>, <code>video.publish</code>, <code>video.upload</code></td><td>Your display name, avatar and profile information; follower, following, like and video counts; the list of your own videos with views, likes, comments and shares; posting the videos you authorize to your account, or sending them to your TikTok drafts inbox.</td></tr>
+        <tr><td>Facebook</td><td><code>pages_show_list</code>, <code>pages_read_engagement</code>, <code>pages_manage_posts</code>, <code>read_insights</code></td><td>The Pages you manage and choose, their name and follower count, their Reels and Reel statistics, and publishing the Reels you authorize to your Page.</td></tr>
+        <tr><td>Instagram</td><td><code>instagram_basic</code>, <code>instagram_content_publish</code>, <code>instagram_manage_insights</code></td><td>Your professional account's username, follower count and media list, publishing limits, insights of your Reels, and publishing the Reels you authorize.</td></tr>
+        <tr><td>Twitch</td><td><code>clips:edit</code>, <code>channel:manage:broadcast</code>, <code>channel:manage:schedule</code></td><td>Creating clips and stream markers on your own channel and managing your stream schedule (only if you connect it).</td></tr>
+        <tr><td>Telegram (optional)</td><td>Your own bot</td><td>Sends notifications and summaries to your own chat. Nothing is read from Telegram.</td></tr>
+      </tbody>
+    </table></div>
+    <p>The app does not access private messages, contacts, other people's accounts, or your browsing or viewing history.</p>
+
+    <h2 id="en-use">5. How the data is used</h2>
+    <ul>
+      <li>Showing the growth and monetization progress of your own accounts, plus recommendations based on how your videos actually perform.</li>
+      <li>Learning, only for you and on your computer, which styles, music, durations and posting times work best with your audience.</li>
+      <li>Publishing the videos you authorize, with the texts you approve.</li>
+    </ul>
+    <p>We do not sell data, use it for advertising, or build profiles for third parties.</p>
+
+    <h2 id="en-credentials">6. Credential storage and security</h2>
+    <ul>
+      <li>Access tokens and app keys are stored in the <strong>Windows Credential Manager</strong> of your user account, protected by Windows. They are never stored in text files, in the database or in the source code, and they are never displayed in the app.</li>
+      <li>App secrets are typed into a local window whose input is hidden. They are not sent anywhere except to the corresponding platform during sign-in.</li>
+      <li>Statistics and reports are kept in a local SQLite database and local folders on your computer.</li>
+      <li>All communication with the platforms uses HTTPS. The app's interface listens only on your own computer (127.0.0.1) and requires a random key for each session.</li>
+      <li>The app's automated tests run in an isolated environment with fake credentials and cannot reach real accounts. The source code and logs are scanned for exposed secrets.</li>
+    </ul>
+
+    <h2 id="en-publishing">7. Publishing permissions</h2>
+    <ul>
+      <li>Real publishing is <strong>disabled by default</strong>. Every network starts in <em>manual</em> mode, and nothing is published without your approval.</li>
+      <li>Automatic mode for a network can only be enabled by you, by typing an explicit authorization phrase in the app. You can disable it at any time, and an emergency stop button halts all activity.</li>
+      <li><strong>TikTok:</strong> before each post you choose the privacy level (there is no default), comments, duets and stitches are off unless you turn them on, and you confirm the content and music usage. In automatic mode, videos only go to your TikTok drafts inbox, and you publish them from the TikTok app.</li>
+      <li>Before publishing, videos pass technical quality checks, music license checks and platform policy checks. Video files and texts are sent only to the platform you selected.</li>
+    </ul>
+
+    <h2 id="en-sharing">8. Sharing</h2>
+    <p>Data is exchanged only with the platforms you connect (Google/YouTube, TikTok, Meta, Twitch), with Telegram if you configure it, and with Anthropic as described in section 2. Each of these handles data under its own privacy policy, for example the <a href="https://www.tiktok.com/legal/page/global/privacy-policy/en" rel="noopener" target="_blank">TikTok Privacy Policy</a>, the <a href="https://www.facebook.com/privacy/policy/" rel="noopener" target="_blank">Meta Privacy Policy</a> and the <a href="http://www.google.com/policies/privacy" rel="noopener" target="_blank">Google Privacy Policy</a>. We share nothing with anyone else unless the law requires it.</p>
+
+    <h2 id="en-retention">9. Retention, revocation and deletion</h2>
+    <ul>
+      <li>While an account is connected, its statistics are updated periodically and their history is kept on your computer.</li>
+      <li><strong>Disconnecting</strong> an account in the app deletes its tokens from the Credential Manager immediately. You can also revoke access at any time in the security or app-permission settings of each platform.</li>
+      <li><strong>YouTube:</strong> disconnecting revokes the token at Google, and YouTube API data is deleted within 6 days. If access is revoked from Google, the data is deleted within 30 days of the app detecting it. See the <a href="privacidad.html#eliminacion">full details (Spanish)</a>.</li>
+      <li><strong>Other platforms:</strong> statistics that were already downloaded stay in the local database on your computer until they are deleted. To ask for them to be deleted, write to <a href="mailto:landygamerstudio@gmail.com">landygamerstudio@gmail.com</a>.</li>
+    </ul>
+
+    <h2 id="en-website">10. This website</h2>
+    <p>This website is static. It uses no cookies, forms, analytics, advertising or third-party scripts. It is hosted on GitHub Pages, which may log visitors' IP addresses for security purposes (see the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener" target="_blank">GitHub Privacy Statement</a>).</p>
+
+    <h2 id="en-children">11. Children</h2>
+    <p>The app is not intended for children under 13 and does not knowingly collect data from children.</p>
+
+    <h2 id="en-changes">12. Changes and contact</h2>
+    <p>If this policy changes, we will publish the new version on this page with its date. For privacy questions or requests: <a href="mailto:landygamerstudio@gmail.com">landygamerstudio@gmail.com</a>.</p>
+    </article>
+
+    <hr class="separador">
+
+    <!-- ================= ESPAÑOL ================= -->
+    <article id="es" lang="es">
+    <h1>Política de privacidad</h1>
+    <p class="fecha">Versión del 2026-12-02 · Se aplica a la aplicación de escritorio Landy Gamer Studio y a este sitio web.</p>
+
+    <p>Landy Gamer Studio («la aplicación») es una aplicación de escritorio para Windows desarrollada y usada por el creador de contenido Landy Gamer («nosotros») para analizar, editar y gestionar sus propios videos de Dota 2. Se ejecuta en el ordenador de quien la usa. <strong>No tenemos servidores que reciban tus datos</strong>: la aplicación se comunica directamente desde tu equipo con los servicios que tú autorizas. Es de uso personal; no se vende ni se distribuye a terceros.</p>
+
+    <h2 id="es-local">1. Procesamiento local de los videos</h2>
+    <ul>
+      <li>Las grabaciones se analizan <strong>en tu equipo</strong> (tarjeta gráfica): reconocimiento de voz, lectura de textos en pantalla (OCR) y análisis de audio para encontrar los mejores momentos.</li>
+      <li>La edición y el renderizado (cortes, música, subtítulos, miniaturas) también se hacen en tu equipo.</li>
+      <li>Las grabaciones originales son de solo lectura: la aplicación nunca las modifica, mueve ni borra, y nunca las sube. Solo se envía a una plataforma el video final editado, y solo cuando autorizas esa publicación.</li>
+    </ul>
+
+    <h2 id="es-ia">2. Inteligencia artificial</h2>
+    <ul>
+      <li><strong>Modelos locales</strong> (ejecutados con Ollama en tu equipo): proponen títulos y descripciones, eligen estilos de edición y revisan fotogramas de los videos editados. Esas imágenes y textos no salen de tu equipo.</li>
+      <li><strong>Claude (Anthropic), opcional</strong>: si los modelos locales no logran un texto válido, la aplicación puede enviar a Claude una breve descripción <em>en texto</em> de la jugada (héroe, acontecimiento, minuto) para proponer títulos. También puede enviarle código fuente de la propia aplicación para corregir errores de programación. Antes de cada envío elimina correos, tokens y rutas personales. <strong>Nunca se envían a Claude videos, grabaciones, imágenes, credenciales ni estadísticas de tus cuentas de YouTube, TikTok, Facebook o Instagram.</strong></li>
+      <li>Lo que genera la IA son propuestas y estimaciones, no garantías de resultados. Tú lo revisas antes de publicar.</li>
+      <li>Los datos de tus cuentas solo sirven para personalizar esta aplicación para ti. No se usan para entrenar modelos de IA generales.</li>
+    </ul>
+
+    <h2 id="es-oauth">3. Conexión de cuentas (OAuth)</h2>
+    <ul>
+      <li>Las cuentas se conectan solo mediante la <strong>página oficial de inicio de sesión</strong> de cada plataforma (OAuth 2.0), que se abre en tu navegador. <strong>La aplicación nunca ve ni guarda tus contraseñas.</strong></li>
+      <li>La respuesta vuelve a un receptor temporal en tu propio equipo (127.0.0.1 / localhost), protegido con un valor <code>state</code> aleatorio. Los inicios de sesión de Google y TikTok usan además PKCE.</li>
+      <li>La aplicación solo pide los permisos que usa y muestra cuáles se concedieron realmente. Puedes rechazar los opcionales; entonces esas funciones no estarán disponibles.</li>
+    </ul>
+
+    <h2 id="es-datos">4. Datos a los que accedemos en cada plataforma</h2>
+    <div class="tabla-env"><table>
+      <thead><tr><th>Plataforma</th><th>Permisos</th><th>Datos</th></tr></thead>
+      <tbody>
+        <tr><td>YouTube (Google)</td><td><code>youtube.readonly</code>, <code>yt-analytics.readonly</code>, <code>yt-analytics-monetary.readonly</code>, <code>youtube.upload</code></td><td>Datos y contadores públicos de tu canal, estadísticas de tus videos (vistas, tiempo de visualización, retención, «me gusta», comentarios, compartidos, suscriptores ganados), ingresos estimados si el canal está monetizado, y la subida de los videos que autorizas. Detalle: <a href="privacidad.html">política de datos de Google/YouTube</a>.</td></tr>
+        <tr><td>TikTok</td><td><code>user.info.basic</code>, <code>user.info.profile</code>, <code>user.info.stats</code>, <code>video.list</code>, <code>video.publish</code>, <code>video.upload</code></td><td>Tu nombre visible, avatar y datos de perfil; número de seguidores, seguidos, «me gusta» y videos; la lista de tus propios videos con vistas, «me gusta», comentarios y compartidos; publicar en tu cuenta los videos que autorizas, o enviarlos a tu bandeja de borradores de TikTok.</td></tr>
+        <tr><td>Facebook</td><td><code>pages_show_list</code>, <code>pages_read_engagement</code>, <code>pages_manage_posts</code>, <code>read_insights</code></td><td>Las Páginas que administras y eliges, su nombre y número de seguidores, sus Reels y las estadísticas de los Reels, y publicar en tu Página los Reels que autorizas.</td></tr>
+        <tr><td>Instagram</td><td><code>instagram_basic</code>, <code>instagram_content_publish</code>, <code>instagram_manage_insights</code></td><td>Usuario, número de seguidores y lista de publicaciones de tu cuenta profesional, límites de publicación, estadísticas de tus Reels, y publicar los Reels que autorizas.</td></tr>
+        <tr><td>Twitch</td><td><code>clips:edit</code>, <code>channel:manage:broadcast</code>, <code>channel:manage:schedule</code></td><td>Crear clips y marcadores en tu propio canal y gestionar tu calendario de directos (solo si lo conectas).</td></tr>
+        <tr><td>Telegram (opcional)</td><td>Tu propio bot</td><td>Envía avisos y resúmenes a tu propio chat. No lee nada de Telegram.</td></tr>
+      </tbody>
+    </table></div>
+    <p>La aplicación no accede a mensajes privados, contactos, cuentas de otras personas ni a tu historial de navegación o de visualización.</p>
+
+    <h2 id="es-uso">5. Para qué se usan</h2>
+    <ul>
+      <li>Mostrar el crecimiento y el progreso de monetización de tus propias cuentas, con recomendaciones basadas en el rendimiento real de tus videos.</li>
+      <li>Aprender, solo para ti y en tu equipo, qué estilos, música, duraciones y horarios funcionan mejor con tu audiencia.</li>
+      <li>Publicar los videos que autorizas, con los textos que apruebas.</li>
+    </ul>
+    <p>No vendemos datos, no los usamos para publicidad ni creamos perfiles para terceros.</p>
+
+    <h2 id="es-credenciales">6. Almacenamiento de credenciales y seguridad</h2>
+    <ul>
+      <li>Los tokens de acceso y las claves de las apps se guardan en el <strong>Administrador de credenciales de Windows</strong> de tu usuario, protegidos por Windows. Nunca se guardan en archivos de texto, en la base de datos ni en el código, y la aplicación nunca los muestra.</li>
+      <li>Las claves secretas de las apps se escriben en una ventana local que no las muestra. No se envían a ningún sitio salvo a la plataforma correspondiente durante el inicio de sesión.</li>
+      <li>Las estadísticas y los informes se guardan en una base de datos SQLite local y en carpetas de tu equipo.</li>
+      <li>Todas las comunicaciones con las plataformas usan HTTPS. La interfaz de la aplicación solo escucha en tu propio equipo (127.0.0.1) y exige una clave aleatoria por sesión.</li>
+      <li>Las pruebas automáticas de la aplicación se ejecutan en un entorno aislado con credenciales ficticias y no pueden acceder a cuentas reales. El código y los registros se revisan en busca de secretos expuestos.</li>
+    </ul>
+
+    <h2 id="es-publicacion">7. Permisos de publicación</h2>
+    <ul>
+      <li>La publicación real está <strong>desactivada por defecto</strong>. Cada red empieza en modo <em>manual</em> y no se publica nada sin tu aprobación.</li>
+      <li>Solo tú puedes activar el modo automático de una red, escribiendo una frase de autorización expresa en la aplicación. Puedes desactivarlo cuando quieras, y un botón de parada de emergencia detiene toda la actividad.</li>
+      <li><strong>TikTok:</strong> antes de cada publicación eliges la privacidad (no hay valor predeterminado). Los comentarios, dúos y stitch están desactivados salvo que los actives, y confirmas el contenido y el uso de la música. En modo automático los videos solo van a tu bandeja de borradores de TikTok, y tú los publicas desde la app de TikTok.</li>
+      <li>Antes de publicar, los videos pasan controles de calidad técnica, de licencias de música y de normas de la plataforma. Los videos y los textos solo se envían a la plataforma que elegiste.</li>
+    </ul>
+
+    <h2 id="es-compartir">8. Con quién se comparten</h2>
+    <p>Los datos solo se intercambian con las plataformas que conectas (Google/YouTube, TikTok, Meta, Twitch), con Telegram si lo configuras y con Anthropic como se explica en la sección 2. Cada una los trata según su propia política de privacidad, por ejemplo la <a href="https://www.tiktok.com/legal/page/global/privacy-policy/es" rel="noopener" target="_blank">de TikTok</a>, la <a href="https://www.facebook.com/privacy/policy/" rel="noopener" target="_blank">de Meta</a> y la <a href="http://www.google.com/policies/privacy" rel="noopener" target="_blank">de Google</a>. No compartimos nada con nadie más salvo que la ley lo exija.</p>
+
+    <h2 id="es-conservacion">9. Conservación, revocación y eliminación</h2>
+    <ul>
+      <li>Mientras una cuenta está conectada, sus estadísticas se actualizan periódicamente y su historial se guarda en tu equipo.</li>
+      <li><strong>Desconectar</strong> una cuenta en la aplicación borra sus tokens del Administrador de credenciales al instante. También puedes revocar el acceso cuando quieras en la configuración de seguridad o de permisos de apps de cada plataforma.</li>
+      <li><strong>YouTube:</strong> al desconectar se revoca el token en Google, y los datos de la API de YouTube se eliminan en un plazo de 6 días. Si revocas el acceso desde Google, se eliminan en un plazo de 30 días desde que la aplicación lo detecta. Consulta el <a href="privacidad.html#eliminacion">detalle completo</a>.</li>
+      <li><strong>Otras plataformas:</strong> las estadísticas ya descargadas permanecen en la base de datos local de tu equipo hasta que se eliminen. Para pedir su eliminación, escribe a <a href="mailto:landygamerstudio@gmail.com">landygamerstudio@gmail.com</a>.</li>
+    </ul>
+
+    <h2 id="es-web">10. Este sitio web</h2>
+    <p>Este sitio es estático. No usa cookies, formularios, analítica, publicidad ni scripts de terceros. Lo aloja GitHub Pages, que puede registrar la dirección IP de los visitantes por motivos de seguridad (véase la <a href="https://docs.github.com/es/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener" target="_blank">Declaración de privacidad de GitHub</a>).</p>
+
+    <h2 id="es-menores">11. Menores</h2>
+    <p>La aplicación no está dirigida a menores de 13 años y no recoge datos de menores de forma consciente.</p>
+
+    <h2 id="es-cambios">12. Cambios y contacto</h2>
+    <p>Si esta política cambia, publicaremos aquí la nueva versión con su fecha. Para preguntas o solicitudes de privacidad: <a href="mailto:landygamerstudio@gmail.com">landygamerstudio@gmail.com</a>.</p>
+    </article>
+  </div>
+</main>
+
+<footer class="pie">
+  <div class="contenedor">
+    <div><p>© 2026 Landy Gamer · Landy Gamer Studio</p><p>Landy Gamer Studio is not affiliated with Valve, Google, YouTube, TikTok, Meta or Twitch.</p></div>
+    <nav aria-label="Legal"><a href="https://landygamerstudio.github.io/">Home</a><a href="terms.html">Terms of Service</a><a href="privacidad.html">Privacidad (Google/YouTube)</a><a href="condiciones.html">Condiciones</a></nav>
+  </div>
+</footer>
+</body>
+</html>
